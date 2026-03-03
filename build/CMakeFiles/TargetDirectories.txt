@@ -1,0 +1,15 @@
+/home/surya/Nyx Programming Language/build/CMakeFiles/intrinsics_gen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/omp_gen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/acc_gen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/ARMTargetParserTableGen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/AArch64TargetParserTableGen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/RISCVTargetParserTableGen.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/mlir-tablegen-targets.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/mlir-headers.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/mlir-generic-headers.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/mlir-doc.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/NyxCore.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/nyxc.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/nyx-repl.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/edit_cache.dir
+/home/surya/Nyx Programming Language/build/CMakeFiles/rebuild_cache.dir

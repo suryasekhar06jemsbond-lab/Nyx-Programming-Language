@@ -1,0 +1,7 @@
+def main()
+    let x = 10
+    if (x > 5) {
+        let y = 1
+    } else {
+        let y = 2
+    }

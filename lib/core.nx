@@ -1,0 +1,8 @@
+# Nyx-Prime Sovereign Core Library
+
+def print(val)
+    # Native call mapping to intrinsic console output
+    # Omitted implementation for MVP
+    
+def assert(condition, message)
+    # Builtin hardware trap

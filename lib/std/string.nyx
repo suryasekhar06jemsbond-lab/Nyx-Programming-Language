@@ -1,0 +1,62 @@
+# Standard Library - String Module
+# Provides string manipulation functions
+
+# Get the length of a string
+def len(s: string) -> int
+    # TODO: native implementation
+    return 0
+
+# Convert to uppercase
+def uppercase(s: string) -> string
+    # TODO: implement
+    return s
+
+# Convert to lowercase
+def lowercase(s: string) -> string
+    # TODO: implement
+    return s
+
+# Trim whitespace from both ends
+def trim(s: string) -> string
+    # TODO: implement
+    return s
+
+# Split string by delimiter
+def split(s: string, delim: string) -> [string]
+    # TODO: implement
+    return []
+
+# Join array of strings with separator
+def join(strings: [string], sep: string) -> string
+    # TODO: implement
+    return ""
+
+# Replace substring
+def replace(s: string, old: string, new: string) -> string
+    # TODO: implement
+    return s
+
+# Check if string contains substring
+def contains(s: string, substr: string) -> bool
+    # TODO: implement
+    return false
+
+# Get substring
+def substring(s: string, start: int, length: int) -> string
+    # TODO: implement
+    return s
+
+# Convert number to string
+def to_string(val: any) -> string
+    # TODO: implement
+    return ""
+
+# Parse integer from string
+def parse_int(s: string) -> int?
+    # TODO: implement
+    return nil
+
+# Parse float from string
+def parse_float(s: string) -> float?
+    # TODO: implement
+    return nil

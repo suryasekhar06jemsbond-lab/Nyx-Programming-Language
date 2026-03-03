@@ -1,0 +1,12 @@
+def main()
+    let i = 0
+    for (i, 0, 10, 1) {
+        let x = 1
+    }
+    
+    let j = 0
+    while (j < 10) {
+        let y = 2
+    }
+    
+    return 0

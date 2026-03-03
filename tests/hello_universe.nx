@@ -1,0 +1,5 @@
+# Hello Universe in Nyx-Prime
+# Demonstrating Physical Units as First-Class Citizens
+
+let speed = 10[m/s]
+print(speed)

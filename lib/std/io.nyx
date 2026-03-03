@@ -1,0 +1,37 @@
+# Standard Library - I/O Module
+# Provides input/output operations
+
+# Print a value to stdout
+def print(val: any) -> nil
+    # Native call - implemented in runtime
+
+# Print a value with a newline
+def println(val: any) -> nil
+    print(val)
+    # print("\n")
+
+# Print formatted string
+def printf(format: string, args: any...) -> nil
+    # Format string printing - TODO: implement
+
+# Read a line from stdin
+def readln() -> string
+    # TODO: implement native call
+
+# Read entire stdin into string
+def readall() -> string
+    # TODO: implement native call
+
+# Read a file into string
+def readfile(path: string) -> string
+    # TODO: implement native call
+
+# Write string to file
+def writefile(path: string, content: string) -> bool
+    # TODO: implement native call
+    return false
+
+# Append string to file  
+def appendfile(path: string, content: string) -> bool
+    # TODO: implement native call
+    return false

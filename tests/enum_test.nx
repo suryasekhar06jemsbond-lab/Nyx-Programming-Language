@@ -1,0 +1,55 @@
+# Enum Test Suite for Nyx-Prime
+
+# Test basic enum
+enum Color
+    Red,
+    Green,
+    Blue
+
+# Test enum with associated values
+enum Result
+    Ok(value: int),
+    Err(message: string)
+
+# Test enum with multiple associated values
+enum Point3D
+    Origin,
+    Coord(x: float, y: float, z: float)
+
+def main()
+    # Test simple enum
+    let c = Color.Red
+    let isRed = match c {
+        Red => true,
+        Green => false,
+        Blue => false
+    }
+    assert(isRed, "simple enum match failed")
+    
+    # Test enum with associated values - Ok
+    let okResult = Result.Ok(42)
+    let okValue = match okResult {
+        Ok(v) => v,
+        Err(msg) => -1
+    }
+    assert(okValue == 42, "enum Ok variant failed")
+    
+    # Test enum with associated values - Err
+    let errResult = Result.Err("something went wrong")
+    let errMessage = match errResult {
+        Ok(v) => "",
+        Err(msg) => msg
+    }
+    assert(errMessage == "something went wrong", "enum Err variant failed")
+    
+    # Test enum with multiple values
+    let p = Point3D.Coord(1.0, 2.0, 3.0)
+    let coords = match p {
+        Origin => (0.0, 0.0, 0.0),
+        Coord(x, y, z) => (x, y, z)
+    }
+    assert(coords[0] == 1.0, "Point3D x failed")
+    assert(coords[1] == 2.0, "Point3D y failed")
+    assert(coords[2] == 3.0, "Point3D z failed")
+    
+    return 0
