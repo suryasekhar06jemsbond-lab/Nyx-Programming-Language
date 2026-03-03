@@ -1,0 +1,54 @@
+# Test basic functionality
+
+def main()
+    # Test arithmetic
+    let a = 10 + 5
+    assert(a == 15, "addition failed")
+    
+    let b = 20 - 8
+    assert(b == 12, "subtraction failed")
+    
+    let c = 6 * 7
+    assert(c == 42, "multiplication failed")
+    
+    let d = 100 / 4
+    assert(d == 25, "division failed")
+    
+    let e = 17 % 5
+    assert(e == 2, "modulo failed")
+    
+    # Test comparisons
+    assert(5 > 3, "greater than failed")
+    assert(3 < 5, "less than failed")
+    assert(5 >= 5, "greater or equal failed")
+    assert(5 <= 5, "less or equal failed")
+    
+    # Test logical operators
+    let x = true and true
+    assert(x == true, "and failed")
+    
+    let y = false or true
+    assert(y == true, "or failed")
+    
+    let z = not false
+    assert(z == true, "not failed")
+    
+    # Test string operations
+    let s1 = "Hello"
+    let s2 = "World"
+    let s3 = s1 + " " + s2
+    assert(s3 == "Hello World", "string concat failed")
+    
+    # Test array operations
+    let arr = [1, 2, 3, 4, 5]
+    assert(len(arr) == 5, "len failed")
+    
+    push(arr, 6)
+    assert(len(arr) == 6, "push failed")
+    
+    let popped = pop(arr)
+    assert(popped == 6, "pop failed")
+    assert(len(arr) == 5, "pop len failed")
+    
+    println("All basic tests passed!")
+    return 0

@@ -39,6 +39,13 @@ private:
     void synchronize();
     void error(const std::string& msg);
     void error(const std::string& msg, const SourceLocation& loc);
+    ExprPtr createErrorExpr(const std::string& message);
+    StmtPtr createErrorStmt(const std::string& message);
+    
+    // === "Did you mean" suggestions ===
+    std::optional<std::string> suggestSimilarKeyword(const std::string& token);
+    std::optional<std::string> suggestSimilarIdentifier(const std::string& token);
+    void reportExpectedTokenError(TokenType expected, const std::string& context);
 
     // === Top-level parsing ===
     StmtPtr parseStatement();

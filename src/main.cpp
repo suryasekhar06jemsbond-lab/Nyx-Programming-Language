@@ -8,12 +8,14 @@
 #include <vector>
 #include <memory>
 #include <cstdlib>
+#include <llvm/Support/raw_ostream.h>
 
 #include "nyx/lexer/lexer.h"
 #include "nyx/parser/parser.h"
 #include "nyx/sema/semantic_analyzer.h"
 #include "nyx/interpreter/interpreter.h"
 #include "nyx/codegen/c_codegen.h"
+#include "nyx/codegen/mlir_codegen.h"
 #include "nyx/common/diagnostic_engine.h"
 
 namespace nyx {
@@ -99,9 +101,14 @@ int compileFile(const std::string& filename, CompilerMode mode) {
             break;
         }
         case CompilerMode::EmitMLIR: {
-            // MLIR codegen would go here
-            std::cerr << "Error: MLIR codegen not yet implemented\n";
-            return 1;
+            // MLIR codegen - basic implementation
+            mlir::MLIRContext context;
+            MLIRGen mlirGen(context);
+            mlir::ModuleOp module = mlirGen.generate(*program);
+            
+            // Print MLIR to stdout
+            module.print(llvm::outs());
+            break;
         }
         default:
             std::cerr << "Error: Unknown compiler mode\n";

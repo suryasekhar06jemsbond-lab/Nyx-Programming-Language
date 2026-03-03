@@ -1,0 +1,176 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Standard Library Test Suite - Layer 0 (Core)
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# Tests for Option, Result, Slice, and String utilities
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Import core module
+use std.option;
+use std.result;
+
+def main()
+    # ═══════════════════════════════════════════════════════════════════════
+    # Test Option type
+    # ═══════════════════════════════════════════════════════════════════════
+    
+    # Test Option creation
+    let opt1: Option<int> = Some(42)
+    let opt2: Option<int> = None
+    
+    # Test isSome
+    assert(std.option.isSome(opt1) == true, "isSome on Some should be true")
+    assert(std.option.isSome(opt2) == false, "isSome on None should be false")
+    
+    # Test isNone
+    assert(std.option.isNone(opt1) == false, "isNone on Some should be false")
+    assert(std.option.isNone(opt2) == true, "isNone on None should be true")
+    
+    # Test Option unwrap
+    let value1 = std.option.unwrap(opt1)
+    assert(value1 == 42, "unwrap Some should return value")
+    
+    # Test Option unwrapOr
+    let value2 = std.option.unwrapOr(opt2, 100)
+    assert(value2 == 100, "unwrapOr None should return default")
+    
+    let value3 = std.option.unwrapOr(opt1, 100)
+    assert(value3 == 42, "unwrapOr Some should return value")
+    
+    # Test Option map
+    let opt3 = std.option.map(opt1, fn(x: int) -> int { return x * 2 })
+    let mappedValue = std.option.unwrap(opt3)
+    assert(mappedValue == 84, "map should transform value")
+    
+    # ═══════════════════════════════════════════════════════════════════════
+    # Test Result type
+    # ═══════════════════════════════════════════════════════════════════════
+    
+    # Test Result creation
+    let res1: Result<int, string> = Ok(42)
+    let res2: Result<int, string> = Err("error message")
+    
+    # Test isOk
+    assert(std.result.isOk(res1) == true, "isOk on Ok should be true")
+    assert(std.result.isOk(res2) == false, "isOk on Err should be false")
+    
+    # Test isErr
+    assert(std.result.isErr(res1) == false, "isErr on Ok should be false")
+    assert(std.result.isErr(res2) == true, "isErr on Err should be true")
+    
+    # Test Result unwrap
+    let okValue = std.result.unwrap(res1)
+    assert(okValue == 42, "unwrap Ok should return value")
+    
+    # Test Result unwrapOr
+    let errValue = std.result.unwrapOr(res2, 100)
+    assert(errValue == 100, "unwrapOr Err should return default")
+    
+    let okValue2 = std.result.unwrapOr(res1, 100)
+    assert(okValue2 == 42, "unwrapOr Ok should return value")
+    
+    # Test Result map
+    let res3 = std.result.map(res1, fn(x: int) -> int { return x * 2 })
+    let mappedOkValue = std.result.unwrap(res3)
+    assert(mappedOkValue == 84, "map should transform Ok value")
+    
+    # Test Result mapErr
+    let res4 = std.result.mapErr(res2, fn(e: string) -> string { return e + " [mapped]" })
+    let errValue2 = std.result.unwrapErr(res4)
+    assert(errValue2 == "error message [mapped]", "mapErr should transform error")
+    
+    # Test Result ok() - convert to Option
+    let optFromRes = std.result.ok(res1)
+    assert(std.option.isSome(optFromRes) == true, "ok() on Ok should be Some")
+    
+    let optFromRes2 = std.result.ok(res2)
+    assert(std.option.isNone(optFromRes2) == true, "ok() on Err should be None")
+    
+    # Test Result err() - convert error to Option
+    let errOpt = std.result.err(res2)
+    assert(std.option.isSome(errOpt) == true, "err() on Err should be Some")
+    
+    let errOpt2 = std.result.err(res1)
+    assert(std.option.isNone(errOpt2) == true, "err() on Ok should be None")
+    
+    # ═══════════════════════════════════════════════════════════════════════
+    # Test Error type
+    # ═══════════════════════════════════════════════════════════════════════
+    
+    let err = std.result.error("test error")
+    assert(err.message == "test error", "Error should have message")
+    
+    # ═══════════════════════════════════════════════════════════════════════
+    # Test String utilities
+    # ═══════════════════════════════════════════════════════════════════════
+    
+    # Test capitalize
+    assert(std.string.capitalize("hello") == "Hello", "capitalize should work")
+    assert(std.string.capitalize("HELLO") == "Hello", "capitalize should lowercase rest")
+    assert(std.string.capitalize("") == "", "capitalize empty should be empty")
+    
+    # Test isBlank
+    assert(std.string.isBlank("") == true, "isBlank empty should be true")
+    assert(std.string.isBlank("   ") == true, "isBlank spaces should be true")
+    assert(std.string.isBlank("hello") == false, "isBlank text should be false")
+    
+    # Test lpad
+    assert(std.string.lpad("x", 5, '0') == "0000x", "lpad should pad left")
+    assert(std.string.lpad("xxxxx", 3, '0') == "xxxxx", "lpad should not truncate")
+    
+    # Test rpad
+    assert(std.string.rpad("x", 5, '0') == "x0000", "rpad should pad right")
+    assert(std.string.rpad("xxxxx", 3, '0') == "xxxxx", "rpad should not truncate")
+    
+    # Test reverse
+    assert(std.string.reverse("hello") == "olleh", "reverse should work")
+    assert(std.string.reverse("") == "", "reverse empty should be empty")
+    
+    # Test isAlpha
+    assert(std.string.isAlpha("hello") == true, "isAlpha should work")
+    assert(std.string.isAlpha("hello123") == false, "isAlpha should reject digits")
+    assert(std.string.isAlpha("") == false, "isAlpha empty should be false")
+    
+    # Test isNumeric
+    assert(std.string.isNumeric("12345") == true, "isNumeric should work")
+    assert(std.string.isNumeric("12.345") == true, "isNumeric should work with floats")
+    assert(std.string.isNumeric("hello") == false, "isNumeric should reject letters")
+    assert(std.string.isNumeric("") == false, "isNumeric empty should be false")
+    
+    # Test isAlphanumeric
+    assert(std.string.isAlphanumeric("hello123") == true, "isAlphanumeric should work")
+    assert(std.string.isAlphanumeric("hello") == true, "isAlphanumeric should work")
+    assert(std.string.isAlphanumeric("123") == true, "isAlphanumeric should work")
+    assert(std.string.isAlphanumeric("hello!") == false, "isAlphanumeric should reject special")
+    
+    # ═══════════════════════════════════════════════════════════════════════
+    # Test module-level functions
+    # ═══════════════════════════════════════════════════════════════════════
+    
+    # Test some/none
+    let opt4 = std.option.some(10)
+    assert(std.option.unwrap(opt4) == 10, "some should create Some")
+    
+    let opt5 = std.option.none()
+    assert(std.option.isNone(opt5) == true, "none should create None")
+    
+    # Test ok/err
+    let res5 = std.result.ok(20)
+    assert(std.result.unwrap(res5) == 20, "ok should create Ok")
+    
+    let res6 = std.result.err("test")
+    assert(std.result.unwrapErr(res6) == "test", "err should create Err")
+    
+    # Test fromNil
+    let opt6 = std.option.fromNil(42)
+    assert(std.option.isSome(opt6) == true, "fromNil non-nil should be Some")
+    
+    # Test try
+    let res7 = std.result.try(opt4, "conversion failed")
+    assert(std.result.isOk(res7) == true, "try Some should be Ok")
+    
+    let res8 = std.result.try(opt5, "conversion failed")
+    assert(std.result.isErr(res8) == true, "try None should be Err")
+    
+    println("All stdlib tests passed!")
+    return 0

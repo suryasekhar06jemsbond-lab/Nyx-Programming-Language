@@ -1,0 +1,121 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Nyx-Prime Standard Library - Core Module (Layer 0)
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# This is the core module that provides fundamental types used throughout
+# the standard library. It is always available and forms the foundation
+# for higher-level modules.
+#
+# Exports:
+#   - Option<T>     : Optional value type (Some/None)
+#   - Result<T, E> : Error handling type (Ok/Err)
+#   - Error        : Base error type for error handling
+#   - Slice<T>     : View into a sequence
+#   - String       : String utilities
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Import sub-modules
+use std.option;
+use std.result;
+use std.slice;
+use std.string;
+
+# Re-export for convenience
+type Option<T> = std.option.Option<T>;
+type Result<T, E> = std.result.Result<T, E>;
+type Error = std.result.Error;
+type Slice<T> = std.slice.Slice<T>;
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Common type aliases
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Alias for result with Error type
+type NyxResult<T> = Result<T, Error>;
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Utility functions
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Check if a value is nil/null
+def isNil(val: any) -> bool
+    return val == nil
+
+# Check if a value is not nil
+def isNotNil(val: any) -> bool
+    return val != nil
+
+# Unwrap an Option, panicking if None
+def unwrap<T>(opt: Option<T>) -> T
+    return match opt {
+        Some(v) => v,
+        None => panic("unwrap called on None")
+    }
+
+# Unwrap an Option with a default value
+def unwrapOr<T>(opt: Option<T>, default: T) -> T
+    return match opt {
+        Some(v) => v,
+        None => default
+    }
+
+# Unwrap a Result, panicking if Err
+def unwrapResult<T, E>(res: Result<T, E>) -> T
+    return match res {
+        Ok(v) => v,
+        Err(e) => panic("unwrap called on Err")
+    }
+
+# Check if Option is Some
+def isSome<T>(opt: Option<T>) -> bool
+    return match opt {
+        Some(_) => true,
+        None => false
+    }
+
+# Check if Option is None
+def isNone<T>(opt: Option<T>) -> bool
+    return match opt {
+        Some(_) => false,
+        None => true
+    }
+
+# Check if Result is Ok
+def isOk<T, E>(res: Result<T, E>) -> bool
+    return match res {
+        Ok(_) => true,
+        Err(_) => false
+    }
+
+# Check if Result is Err
+def isErr<T, E>(res: Result<T, E>) -> bool
+    return match res {
+        Ok(_) => false,
+        Err(_) => true
+    }
+
+# Convert Option to Result with error
+def okOr<E>(opt: Option<any>, err: E) -> Result<any, E>
+    return match opt {
+        Some(v) => Ok(v),
+        None => Err(err)
+    }
+
+# Convert Result to Option
+def ok<T, E>(res: Result<T, E>) -> Option<T>
+    return match res {
+        Ok(v) => Some(v),
+        Err(_) => None
+    }
+
+# Convert Result to Option (error side)
+def err<T, E>(res: Result<T, E>) -> Option<E>
+    return match res {
+        Ok(_) => None,
+        Err(e) => Some(e)
+    }
+
+# Panic with a message
+def panic(msg: string) -> nil
+    # This will throw an error
+    throw(msg)

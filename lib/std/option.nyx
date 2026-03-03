@@ -1,0 +1,102 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Standard Library - Option Module
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# Provides the Option<T> type for representing optional values.
+# This is Rust-like optional handling.
+#
+# Variants:
+#   - Some(value) : Contains a value
+#   - None        : No value present
+# ═══════════════════════════════════════════════════════════════════════════
+
+enum Option<T>
+    Some(value: T),
+    None
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Option methods
+# ═══════════════════════════════════════════════════════════════════════════
+
+impl Option<T>
+    # Check if the option contains a value
+    def isSome(self: Option<T>) -> bool
+        return match self {
+            Some(_) => true,
+            None => false
+        }
+
+    # Check if the option is None
+    def isNone(self: Option<T>) -> bool
+        return match self {
+            Some(_) => false,
+            None => true
+        }
+
+    # Unwrap the value, panicking if None
+    def unwrap(self: Option<T>) -> T
+        return match self {
+            Some(v) => v,
+            None => panic("unwrap called on None")
+        }
+
+    # Unwrap with a default value
+    def unwrapOr(self: Option<T>, default: T) -> T
+        return match self {
+            Some(v) => v,
+            None => default
+        }
+
+    # Unwrap with a computed default
+    def unwrapOrElse(self: Option<T>, f: fn() -> T) -> T
+        return match self {
+            Some(v) => v,
+            None => f()
+        }
+
+    # Map the value if Some
+    def map<U>(self: Option<T>, f: fn(T) -> U) -> Option<U>
+        return match self {
+            Some(v) => Some(f(v)),
+            None => None
+        }
+
+    # Map or return default
+    def mapOr<U>(self: Option<T>, default: U, f: fn(T) -> U) -> U
+        return match self {
+            Some(v) => f(v),
+            None => default
+        }
+
+    # Flatten nested options
+    def flatten<U>(self: Option<Option<U>>) -> Option<U>
+        return match self {
+            Some(inner) => inner,
+            None => None
+        }
+
+    # Convert to Result with error
+    def okOr<E>(self: Option<T>, err: E) -> Result<T, E>
+        return match self {
+            Some(v) => Ok(v),
+            None => Err(err)
+        }
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Module-level functions
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Create a Some option
+def some<T>(value: T) -> Option<T>
+    return Some(value)
+
+# Create a None option
+def none<T>() -> Option<T>
+    return None
+
+# Convert nullable value to Option
+def fromNil<T>(value: T?) -> Option<T>
+    if value == nil {
+        return None
+    }
+    return Some(value)

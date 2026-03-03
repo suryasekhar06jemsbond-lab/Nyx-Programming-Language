@@ -54,6 +54,7 @@ class TryExpr;
 class PipeExpr;
 class StructLiteral;
 class CastExpr;
+class ErrorExpr;
 
 // Statements
 class ExpressionStmt;
@@ -66,6 +67,7 @@ class ForStmt;
 class ParForStmt;
 class LoopStmt;
 class ThrowStmt;
+class ErrorStmt;
 
 // Declarations
 class FunctionDecl;
@@ -132,6 +134,9 @@ public:
     virtual void visit(StructLiteral& node) = 0;
     virtual void visit(CastExpr& node) = 0;
 
+    // Error expression
+    virtual void visit(ErrorExpr& node) = 0;
+
     // Statements
     virtual void visit(ExpressionStmt& node) = 0;
     virtual void visit(LetStmt& node) = 0;
@@ -143,6 +148,9 @@ public:
     virtual void visit(ParForStmt& node) = 0;
     virtual void visit(LoopStmt& node) = 0;
     virtual void visit(ThrowStmt& node) = 0;
+
+    // Error statement
+    virtual void visit(ErrorStmt& node) = 0;
 
     // Declarations
     virtual void visit(FunctionDecl& node) = 0;

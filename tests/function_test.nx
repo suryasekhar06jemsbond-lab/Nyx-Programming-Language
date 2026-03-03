@@ -1,37 +1,90 @@
-# Function Test Suite for Nyx-Prime
+# Test functions and closures
 
-# Test basic function definition and call
-def greet(name: string) -> string
-    return "Hello, " + name + "!"
+def main()
+    # Test simple function
+    let result = add(5, 3)
+    assert(result == 8, "add failed")
+    
+    # Test recursion
+    let fib5 = fibonacci(5)
+    assert(fib5 == 5, "fibonacci failed")
+    
+    # Test closure
+    let multiplier = makeMultiplier(10)
+    let doubled = multiplier(5)
+    assert(doubled == 50, "closure failed")
+    
+    # Test higher-order function
+    let nums = [1, 2, 3, 4, 5]
+    let doubled = map(nums, fn(x) => x * 2)
+    assert(doubled[0] == 2, "map failed")
+    assert(doubled[4] == 10, "map last failed")
+    
+    # Test filter
+    let evens = filter(nums, fn(x) => x % 2 == 0)
+    assert(len(evens) == 2, "filter length failed")
+    
+    # Test fold
+    let sum = fold(nums, 0, fn(acc, x) => acc + x)
+    assert(sum == 15, "fold failed")
+    
+    # Test default parameters
+    let greetResult = greet("World")
+    assert(greetResult == "Hello, World!", "default param failed")
+    
+    # Test string functions
+    let s = "  Hello, World!  "
+    let trimmed = s.trim()
+    assert(trimmed == "Hello, World!", "trim failed")
+    
+    let upper = "hello".toUpper()
+    assert(upper == "HELLO", "toUpper failed")
+    
+    let lower = "HELLO".toLower()
+    assert(lower == "hello", "toLower failed")
+    
+    let has = "Hello".contains("ell")
+    assert(has == true, "contains failed")
+    
+    let parts = "a,b,c".split(",")
+    assert(parts[0] == "a", "split failed")
+    assert(parts[2] == "c", "split last failed")
+    
+    # Test math functions
+    assert(abs(-5) == 5, "abs failed")
+    assert(min(3, 7) == 3, "min failed")
+    assert(max(3, 7) == 7, "max failed")
+    assert(sqrt(16) == 4, "sqrt failed")
+    assert(floor(3.7) == 3, "floor failed")
+    assert(ceil(3.2) == 4, "ceil failed")
+    
+    # Test range
+    let r = range(0, 5)
+    assert(len(r) == 5, "range failed")
+    assert(r[0] == 0, "range start failed")
+    assert(r[4] == 4, "range end failed")
+    
+    # Test parseInt and parseFloat
+    let n = parseInt("42")
+    assert(n == 42, "parseInt failed")
+    
+    let f = parseFloat("3.14")
+    assert(f > 3.13 and f < 3.15, "parseFloat failed")
+    
+    println("All function tests passed!")
+    return 0
 
 def add(a: int, b: int) -> int
     return a + b
 
-def factorial(n: int) -> int
+def fibonacci(n: int) -> int
     if n <= 1 {
-        return 1
+        return n
     }
-    return n * factorial(n - 1)
+    return fibonacci(n - 1) + fibonacci(n - 2)
 
-def main()
-    # Test greet
-    let message = greet("World")
-    assert(message == "Hello, World!", "greet failed")
-    
-    # Test add
-    let sum = add(5, 3)
-    assert(sum == 8, "add failed")
-    
-    # Test factorial
-    let fact = factorial(5)
-    assert(fact == 120, "factorial failed")
-    
-    # Test nested function calls
-    let result = add(add(1, 2), add(3, 4))
-    assert(result == 10, "nested add failed")
-    
-    # Test lambda/closure
-    let multiplier = fn(x: int) -> int { x * 2 }
-    assert(multiplier(5) == 10, "lambda failed")
-    
-    return 0
+def makeMultiplier(factor: int) -> fn(int) -> int
+    fn(x) => x * factor
+
+def greet(name: string) -> string
+    return "Hello, " + name + "!"

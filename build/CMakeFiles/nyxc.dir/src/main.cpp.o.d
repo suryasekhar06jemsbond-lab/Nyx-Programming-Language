@@ -206,31 +206,47 @@ CMakeFiles/nyxc.dir/src/main.cpp.o: \
  /usr/include/c++/13/bits/ranges_algobase.h \
  /usr/include/c++/13/pstl/glue_memory_defs.h \
  /usr/include/c++/13/pstl/execution_defs.h \
- /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/lexer.h \
- /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/token.h \
- /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/source_location.h \
- /usr/include/c++/13/variant \
- /usr/include/c++/13/bits/enable_special_members.h \
- /usr/include/c++/13/bits/parse_numbers.h \
- /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/diagnostic_engine.h \
- /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/diagnostic.h \
+ /usr/lib/llvm-19/include/llvm/Support/raw_ostream.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SmallVector.h \
+ /usr/lib/llvm-19/include/llvm/Support/Compiler.h \
+ /usr/lib/llvm-19/include/llvm/Config/llvm-config.h \
+ /usr/lib/llvm-19/include/llvm/Support/type_traits.h \
+ /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
  /usr/include/c++/13/algorithm /usr/include/c++/13/bits/stl_algo.h \
  /usr/include/c++/13/bits/algorithmfwd.h \
  /usr/include/c++/13/bits/stl_heap.h \
  /usr/include/c++/13/bits/uniform_int_dist.h \
  /usr/include/c++/13/bits/ranges_algo.h \
  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
+ /usr/include/c++/13/cassert /usr/include/assert.h \
+ /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
+ /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
  /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
  /usr/include/c++/13/bits/hashtable.h \
  /usr/include/c++/13/bits/hashtable_policy.h \
+ /usr/include/c++/13/bits/enable_special_members.h \
  /usr/include/c++/13/bits/node_handle.h \
- /usr/include/c++/13/bits/erase_if.h \
+ /usr/include/c++/13/bits/erase_if.h /usr/include/c++/13/array \
+ /usr/include/c++/13/iterator /usr/include/c++/13/bits/stream_iterator.h \
+ /usr/include/c++/13/limits /usr/lib/llvm-19/include/llvm/ADT/StringRef.h \
+ /usr/lib/llvm-19/include/llvm/ADT/DenseMapInfo.h \
+ /usr/lib/llvm-19/include/llvm/ADT/STLFunctionalExtras.h \
+ /usr/lib/llvm-19/include/llvm/ADT/STLForwardCompat.h \
+ /usr/include/c++/13/optional \
+ /usr/lib/llvm-19/include/llvm/ADT/iterator_range.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ADL.h \
+ /usr/lib/llvm-19/include/llvm/Support/DataTypes.h \
+ /usr/lib/llvm-19/include/llvm-c/DataTypes.h /usr/include/inttypes.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/lexer.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/token.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/source_location.h \
+ /usr/include/c++/13/variant /usr/include/c++/13/bits/parse_numbers.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/diagnostic_engine.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/lexer/../common/diagnostic.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/parser.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/../ast/ast.h \
- /usr/include/c++/13/optional \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/../ast/expressions.h \
- /usr/include/c++/13/utility /usr/include/c++/13/bits/stl_relops.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/../ast/statements.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/../ast/declarations.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/parser/../ast/patterns.h \
@@ -240,8 +256,7 @@ CMakeFiles/nyxc.dir/src/main.cpp.o: \
  /home/surya/Nyx\ Programming\ Language/src/nyx/sema/symbol_table.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/interpreter/interpreter.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/interpreter/value.h \
- /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
- /usr/include/c++/13/array /usr/include/c++/13/cmath /usr/include/math.h \
+ /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
@@ -251,8 +266,7 @@ CMakeFiles/nyxc.dir/src/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
  /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h \
  /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
- /usr/include/c++/13/bits/specfun.h /usr/include/c++/13/limits \
- /usr/include/c++/13/tr1/gamma.tcc \
+ /usr/include/c++/13/bits/specfun.h /usr/include/c++/13/tr1/gamma.tcc \
  /usr/include/c++/13/tr1/special_function_util.h \
  /usr/include/c++/13/tr1/bessel_function.tcc \
  /usr/include/c++/13/tr1/beta_function.tcc \
@@ -267,4 +281,266 @@ CMakeFiles/nyxc.dir/src/main.cpp.o: \
  /home/surya/Nyx\ Programming\ Language/src/nyx/interpreter/environment.h \
  /home/surya/Nyx\ Programming\ Language/src/nyx/codegen/c_codegen.h \
  /usr/include/c++/13/unordered_set \
- /usr/include/c++/13/bits/unordered_set.h
+ /usr/include/c++/13/bits/unordered_set.h \
+ /home/surya/Nyx\ Programming\ Language/src/nyx/codegen/mlir_codegen.h \
+ /usr/lib/llvm-19/include/mlir/IR/Builders.h \
+ /usr/lib/llvm-19/include/mlir/IR/OpDefinition.h \
+ /usr/lib/llvm-19/include/mlir/IR/Dialect.h \
+ /usr/lib/llvm-19/include/mlir/IR/DialectRegistry.h \
+ /usr/lib/llvm-19/include/mlir/IR/MLIRContext.h \
+ /usr/lib/llvm-19/include/mlir/Support/LLVM.h \
+ /usr/lib/llvm-19/include/llvm/Support/Casting.h \
+ /usr/lib/llvm-19/include/llvm/Support/LogicalResult.h \
+ /usr/lib/llvm-19/include/mlir/Support/TypeID.h \
+ /usr/lib/llvm-19/include/llvm/ADT/Hashing.h \
+ /usr/lib/llvm-19/include/llvm/Config/abi-breaking.h \
+ /usr/lib/llvm-19/include/llvm/Support/ErrorHandling.h \
+ /usr/lib/llvm-19/include/llvm/Support/SwapByteOrder.h \
+ /usr/lib/llvm-19/include/llvm/ADT/bit.h \
+ /usr/lib/llvm-19/include/llvm/ADT/STLExtras.h \
+ /usr/lib/llvm-19/include/llvm/ADT/iterator.h \
+ /usr/lib/llvm-19/include/llvm/Support/Allocator.h \
+ /usr/lib/llvm-19/include/llvm/Support/Alignment.h \
+ /usr/lib/llvm-19/include/llvm/Support/MathExtras.h \
+ /usr/lib/llvm-19/include/llvm/Support/AllocatorBase.h \
+ /usr/lib/llvm-19/include/llvm/Support/MemAlloc.h \
+ /usr/lib/llvm-19/include/llvm/Support/PointerLikeTypeTraits.h \
+ /usr/lib/llvm-19/include/llvm/Support/TypeName.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ArrayRef.h /usr/include/c++/13/map \
+ /usr/include/c++/13/bits/stl_tree.h /usr/include/c++/13/bits/stl_map.h \
+ /usr/include/c++/13/bits/stl_multimap.h \
+ /usr/lib/llvm-19/include/mlir/IR/OperationSupport.h \
+ /usr/lib/llvm-19/include/mlir/IR/Attributes.h \
+ /usr/lib/llvm-19/include/mlir/IR/AttributeSupport.h \
+ /usr/lib/llvm-19/include/mlir/IR/StorageUniquerSupport.h \
+ /usr/lib/llvm-19/include/mlir/IR/AttrTypeSubElements.h \
+ /usr/lib/llvm-19/include/mlir/IR/Visitors.h \
+ /usr/lib/llvm-19/include/mlir/Support/CyclicReplacerCache.h \
+ /usr/lib/llvm-19/include/llvm/ADT/DenseMap.h \
+ /usr/lib/llvm-19/include/llvm/ADT/EpochTracker.h \
+ /usr/lib/llvm-19/include/llvm/Support/AlignOf.h \
+ /usr/lib/llvm-19/include/llvm/Support/ReverseIteration.h \
+ /usr/lib/llvm-19/include/llvm/ADT/DenseSet.h /usr/include/c++/13/set \
+ /usr/include/c++/13/bits/stl_set.h \
+ /usr/include/c++/13/bits/stl_multiset.h \
+ /usr/lib/llvm-19/include/mlir/Support/InterfaceSupport.h \
+ /usr/lib/llvm-19/include/mlir/Support/StorageUniquer.h \
+ /usr/lib/llvm-19/include/llvm/ADT/FunctionExtras.h \
+ /usr/lib/llvm-19/include/llvm/ADT/PointerIntPair.h \
+ /usr/lib/llvm-19/include/llvm/ADT/PointerUnion.h \
+ /usr/lib/llvm-19/include/mlir/IR/Types.h \
+ /usr/lib/llvm-19/include/mlir/IR/TypeSupport.h \
+ /usr/lib/llvm-19/include/llvm/ADT/Twine.h \
+ /usr/lib/llvm-19/include/mlir/IR/BlockSupport.h \
+ /usr/lib/llvm-19/include/mlir/IR/Value.h \
+ /usr/lib/llvm-19/include/mlir/IR/UseDefLists.h \
+ /usr/lib/llvm-19/include/mlir/IR/Location.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinLocationAttributes.h.inc \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist.h \
+ /usr/lib/llvm-19/include/llvm/ADT/simple_ilist.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist_base.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist_node_base.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist_iterator.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist_node.h \
+ /usr/lib/llvm-19/include/llvm/ADT/ilist_node_options.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinAttributes.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinAttributeInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/IR/AffineMap.h \
+ /usr/lib/llvm-19/include/mlir/IR/AffineExpr.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SmallBitVector.h \
+ /usr/lib/llvm-19/include/llvm/ADT/BitVector.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SmallVectorExtras.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinTypeInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinTypeInterfaces.h.inc \
+ /usr/include/c++/13/complex \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinAttributeInterfaces.h.inc \
+ /usr/lib/llvm-19/include/llvm/ADT/APFloat.h \
+ /usr/lib/llvm-19/include/llvm/ADT/APInt.h \
+ /usr/lib/llvm-19/include/llvm/Support/float128.h \
+ /usr/lib/llvm-19/include/llvm/ADT/FloatingPointMode.h \
+ /usr/lib/llvm-19/include/llvm/ADT/BitmaskEnum.h \
+ /usr/lib/llvm-19/include/llvm/ADT/StringSwitch.h \
+ /usr/lib/llvm-19/include/llvm/ADT/Sequence.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinAttributes.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/Diagnostics.h \
+ /usr/lib/llvm-19/include/mlir/IR/TypeRange.h \
+ /usr/lib/llvm-19/include/mlir/IR/ValueRange.h \
+ /usr/lib/llvm-19/include/llvm/Support/TrailingObjects.h \
+ /usr/lib/llvm-19/include/mlir/IR/ODSSupport.h \
+ /usr/lib/llvm-19/include/mlir/IR/Operation.h \
+ /usr/lib/llvm-19/include/mlir/IR/Block.h \
+ /usr/lib/llvm-19/include/mlir/IR/Region.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinOps.h \
+ /usr/lib/llvm-19/include/mlir/Bytecode/BytecodeOpInterface.h \
+ /usr/lib/llvm-19/include/mlir/Bytecode/BytecodeImplementation.h \
+ /usr/lib/llvm-19/include/mlir/IR/DialectInterface.h \
+ /usr/lib/llvm-19/include/mlir/IR/OpImplementation.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinTypes.h \
+ /usr/lib/llvm-19/include/mlir/Support/ADTExtras.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinTypes.h.inc \
+ /usr/lib/llvm-19/include/llvm/Support/SMLoc.h \
+ /usr/lib/llvm-19/include/mlir/IR/OpAsmInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Bytecode/BytecodeOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/OwningOpRef.h \
+ /usr/lib/llvm-19/include/mlir/IR/RegionKindInterface.h \
+ /usr/lib/llvm-19/include/mlir/IR/RegionKindInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/SymbolTable.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SetVector.h \
+ /usr/lib/llvm-19/include/llvm/ADT/StringMap.h \
+ /usr/lib/llvm-19/include/llvm/ADT/StringMapEntry.h \
+ /usr/lib/llvm-19/include/llvm/Support/RWMutex.h \
+ /usr/lib/llvm-19/include/llvm/Support/Threading.h \
+ /usr/include/c++/13/ciso646 /usr/include/c++/13/mutex \
+ /usr/include/c++/13/bits/chrono.h /usr/include/c++/13/ratio \
+ /usr/include/c++/13/ctime /usr/include/c++/13/bits/unique_lock.h \
+ /usr/include/c++/13/shared_mutex \
+ /usr/lib/llvm-19/include/mlir/IR/SymbolInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DataLayoutInterfaces.h \
+ /usr/lib/llvm-19/include/llvm/Support/TypeSize.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DataLayoutAttrInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DataLayoutOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DataLayoutTypeInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/SideEffectInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/SideEffectInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMDialect.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMAttrs.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMTypes.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/MemorySlotInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/IR/Dominance.h \
+ /usr/lib/llvm-19/include/mlir/IR/RegionGraphTraits.h \
+ /usr/lib/llvm-19/include/llvm/ADT/GraphTraits.h \
+ /usr/lib/llvm-19/include/llvm/Support/GenericDomTree.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SmallPtrSet.h \
+ /usr/lib/llvm-19/include/llvm/Support/CFGDiff.h \
+ /usr/lib/llvm-19/include/llvm/Support/CFGUpdate.h \
+ /usr/lib/llvm-19/include/llvm/Support/Debug.h \
+ /usr/lib/llvm-19/include/mlir/IR/PatternMatch.h \
+ /usr/lib/llvm-19/include/mlir/IR/PDLPatternMatch.h.inc \
+ /usr/lib/llvm-19/include/mlir/Config/mlir-config.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/MemorySlotOpInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/MemorySlotTypeInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMTypeInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMTypes.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMOpsEnums.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMAttrInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMOpsAttrDefs.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CallInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CallInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ControlFlowInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ControlFlowInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/FunctionInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/IR/TypeUtilities.h \
+ /usr/lib/llvm-19/include/llvm/ADT/SmallString.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/FunctionInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/InferTypeOpInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/InferTypeOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Support/ThreadLocalCache.h \
+ /usr/lib/llvm-19/include/llvm/Support/ManagedStatic.h \
+ /usr/include/c++/13/atomic /usr/lib/llvm-19/include/llvm/Support/Mutex.h \
+ /usr/lib/llvm-19/include/llvm/ADT/PointerEmbeddedInt.h \
+ /usr/lib/llvm-19/include/llvm/IR/DerivedTypes.h \
+ /usr/lib/llvm-19/include/llvm/IR/Type.h \
+ /usr/lib/llvm-19/include/llvm/Support/CBindingWrapping.h \
+ /usr/lib/llvm-19/include/llvm-c/Types.h \
+ /usr/lib/llvm-19/include/llvm-c/ExternC.h \
+ /usr/lib/llvm-19/include/llvm/IR/LLVMContext.h \
+ /usr/lib/llvm-19/include/llvm/IR/DiagnosticHandler.h \
+ /usr/lib/llvm-19/include/llvm/IR/FixedMetadataKinds.def \
+ /usr/lib/llvm-19/include/llvm/IR/Module.h \
+ /usr/lib/llvm-19/include/llvm/IR/Attributes.h \
+ /usr/lib/llvm-19/include/llvm/Support/CodeGen.h \
+ /usr/lib/llvm-19/include/llvm/Support/ModRef.h \
+ /usr/lib/llvm-19/include/llvm/IR/Attributes.inc \
+ /usr/lib/llvm-19/include/llvm/IR/Comdat.h \
+ /usr/lib/llvm-19/include/llvm/IR/DataLayout.h \
+ /usr/lib/llvm-19/include/llvm/IR/Function.h \
+ /usr/lib/llvm-19/include/llvm/IR/Argument.h \
+ /usr/lib/llvm-19/include/llvm/IR/Value.h \
+ /usr/lib/llvm-19/include/llvm/IR/Use.h \
+ /usr/lib/llvm-19/include/llvm/IR/Value.def \
+ /usr/lib/llvm-19/include/llvm/IR/BasicBlock.h \
+ /usr/lib/llvm-19/include/llvm/IR/DebugProgramInstruction.h \
+ /usr/lib/llvm-19/include/llvm/IR/DbgVariableFragmentInfo.h \
+ /usr/lib/llvm-19/include/llvm/IR/DebugLoc.h \
+ /usr/lib/llvm-19/include/llvm/IR/TrackingMDRef.h \
+ /usr/lib/llvm-19/include/llvm/IR/Metadata.h \
+ /usr/lib/llvm-19/include/llvm/IR/Constant.h \
+ /usr/lib/llvm-19/include/llvm/IR/User.h \
+ /usr/lib/llvm-19/include/llvm/IR/Metadata.def \
+ /usr/lib/llvm-19/include/llvm/IR/Instruction.h \
+ /usr/lib/llvm-19/include/llvm/ADT/Bitfields.h \
+ /usr/lib/llvm-19/include/llvm/IR/SymbolTableListTraits.h \
+ /usr/lib/llvm-19/include/llvm/Support/AtomicOrdering.h \
+ /usr/lib/llvm-19/include/llvm/IR/Instruction.def \
+ /usr/lib/llvm-19/include/llvm/IR/CallingConv.h \
+ /usr/lib/llvm-19/include/llvm/IR/GlobalObject.h \
+ /usr/lib/llvm-19/include/llvm/IR/GlobalValue.h \
+ /usr/lib/llvm-19/include/llvm/IR/OperandTraits.h \
+ /usr/lib/llvm-19/include/llvm/IR/GlobalAlias.h \
+ /usr/lib/llvm-19/include/llvm/IR/GlobalIFunc.h \
+ /usr/lib/llvm-19/include/llvm/IR/GlobalVariable.h \
+ /usr/lib/llvm-19/include/llvm/IR/ProfileSummary.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMIntrinsicOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/LLVMIR/LLVMOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/Linalg.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Utils/ReshapeOpsUtils.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Utils/StaticValueUtils.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Utils/StructuredOpsUtils.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Utils/DialectUtilsEnums.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinDialect.h \
+ /usr/lib/llvm-19/include/mlir/IR/BuiltinDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/IR/ImplicitLocOpBuilder.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CopyOpInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CopyOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DestinationStyleOpInterface.h \
+ /usr/lib/llvm-19/include/mlir/IR/IRMapping.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/DestinationStyleOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/TilingInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ViewLikeInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ViewLikeInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/TilingInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgOpsEnums.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgOpsAttrDefs.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Support/RawOstreamExtras.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgStructuredOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Linalg/IR/LinalgOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/Arith.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CastInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/CastInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/InferIntRangeInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/InferIntRangeInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/VectorInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/VectorInterfaces.h.inc \
+ /usr/lib/llvm-19/include/llvm/ADT/StringExtras.h \
+ /usr/lib/llvm-19/include/llvm/ADT/APSInt.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/ArithOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/ArithOpsEnums.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/ArithOpsAttributes.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/ArithOpsInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/IR/ArithOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Func/IR/FuncOps.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Func/IR/FuncOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/Func/IR/FuncOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/MemRef/IR/MemRef.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ShapedOpInterfaces.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ShapedOpInterfaces.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/MemRef/IR/MemRefOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/MemRef/IR/MemRefOps.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/SCF/IR/SCF.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/Arith/Utils/Utils.h \
+ /usr/lib/llvm-19/include/mlir/IR/Matchers.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/SCF/IR/DeviceMappingInterface.h \
+ /usr/lib/llvm-19/include/mlir/Dialect/SCF/IR/DeviceMappingAttrInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/LoopLikeInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/LoopLikeInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ParallelCombiningOpInterface.h \
+ /usr/lib/llvm-19/include/mlir/Interfaces/ParallelCombiningOpInterface.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/SCF/IR/SCFOpsDialect.h.inc \
+ /usr/lib/llvm-19/include/mlir/Dialect/SCF/IR/SCFOps.h.inc

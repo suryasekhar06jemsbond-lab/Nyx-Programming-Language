@@ -4,6 +4,7 @@
 #include <queue>
 #include <unordered_map>
 #include <functional>
+#include <mutex>
 #include "task.h"
 #include "future.h"
 
@@ -40,6 +41,7 @@ public:
 private:
     bool running_;
     uint64_t nextTaskId_;
+    mutable std::mutex mutex_;  // Protects all task queues
 
     // Task queues
     std::queue<std::shared_ptr<Task>> readyQueue_;

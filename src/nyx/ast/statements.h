@@ -136,4 +136,18 @@ public:
     void accept(ASTVisitor& v) override { v.visit(*this); }
 };
 
+// ── Error statement ───────────────────────────────────────────────────────────
+
+/// Represents a statement that could not be parsed correctly.
+/// This allows the parser to recover from errors and continue parsing.
+class ErrorStmt : public Stmt {
+public:
+    std::string message;  // Description of the parse error
+
+    ErrorStmt(std::string message, SourceLocation loc)
+        : Stmt(std::move(loc)), message(std::move(message)) {}
+
+    void accept(ASTVisitor& v) override { v.visit(*this); }
+};
+
 } // namespace nyx

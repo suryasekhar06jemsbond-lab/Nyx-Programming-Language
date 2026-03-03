@@ -1,62 +1,186 @@
-# Standard Library - String Module
-# Provides string manipulation functions
+# ═══════════════════════════════════════════════════════════════════════════
+# Standard Library - String Module (Enhanced)
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# Provides comprehensive string manipulation utilities.
+# These supplement the built-in string methods.
+# ═══════════════════════════════════════════════════════════════════════════
 
-# Get the length of a string
-def len(s: string) -> int
-    # TODO: native implementation
-    return 0
+# ═══════════════════════════════════════════════════════════════════════════
+# String construction
+# ═══════════════════════════════════════════════════════════════════════════
 
-# Convert to uppercase
-def uppercase(s: string) -> string
-    # TODO: implement
-    return s
-
-# Convert to lowercase
-def lowercase(s: string) -> string
-    # TODO: implement
-    return s
-
-# Trim whitespace from both ends
-def trim(s: string) -> string
-    # TODO: implement
-    return s
-
-# Split string by delimiter
-def split(s: string, delim: string) -> [string]
-    # TODO: implement
-    return []
-
-# Join array of strings with separator
-def join(strings: [string], sep: string) -> string
-    # TODO: implement
+# Create an empty string
+def empty() -> string
     return ""
 
-# Replace substring
-def replace(s: string, old: string, new: string) -> string
-    # TODO: implement
-    return s
+# Create a string from a character repeated n times
+def repeat(c: char, n: int) -> string
+    let result = ""
+    for i in 0..n {
+        result = result + c
+    }
+    return result
 
-# Check if string contains substring
-def contains(s: string, substr: string) -> bool
-    # TODO: implement
-    return false
+# Create a string with n spaces
+def spaces(n: int) -> string
+    return repeat(' ', n)
 
-# Get substring
-def substring(s: string, start: int, length: int) -> string
-    # TODO: implement
-    return s
+# ═══════════════════════════════════════════════════════════════════════════
+# String case conversion
+# ═══════════════════════════════════════════════════════════════════════════
 
-# Convert number to string
-def to_string(val: any) -> string
-    # TODO: implement
-    return ""
+# Convert to capitalized (first letter uppercase, rest lowercase)
+def capitalize(s: string) -> string
+    if len(s) == 0 {
+        return s
+    }
+    let first = s.charAt(0).toUpper()
+    let rest = s.substring(1, len(s)).toLower()
+    return first + rest
 
-# Parse integer from string
-def parse_int(s: string) -> int?
-    # TODO: implement
-    return nil
+# Convert to Title Case (each word capitalized)
+def titleCase(s: string) -> string
+    let words = s.split(" ")
+    let result: [string] = []
+    for w in words {
+        push(result, capitalize(w))
+    }
+    return join(result, " ")
 
-# Parse float from string
-def parse_float(s: string) -> float?
-    # TODO: implement
-    return nil
+# ═══════════════════════════════════════════════════════════════════════════
+# String searching
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Check if string starts with prefix
+def startsWith(s: string, prefix: string) -> bool
+    if len(prefix) > len(s) {
+        return false
+    }
+    return s.substring(0, len(prefix)) == prefix
+
+# Check if string ends with suffix
+def endsWith(s: string, suffix: string) -> bool
+    if len(suffix) > len(s) {
+        return false
+    }
+    return s.substring(len(s) - len(suffix), len(s)) == suffix
+
+# ═══════════════════════════════════════════════════════════════════════════
+# String manipulation
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Left pad string to length
+def lpad(s: string, length: int, c: char) -> string
+    let currentLen = len(s)
+    if currentLen >= length {
+        return s
+    }
+    return repeat(c, length - currentLen) + s
+
+# Right pad string to length
+def rpad(s: string, length: int, c: char) -> string
+    let currentLen = len(s)
+    if currentLen >= length {
+        return s
+    }
+    return s + repeat(c, length - currentLen)
+
+# Trim left
+def ltrim(s: string) -> string
+    let i = 0
+    loop {
+        if i >= len(s) {
+            return ""
+        }
+        let c = s.charAt(i)
+        if c != ' ' && c != '\t' && c != '\n' && c != '\r' {
+            break
+        }
+        i = i + 1
+    }
+    return s.substring(i, len(s))
+
+# Trim right
+def rtrim(s: string) -> string
+    let length = len(s)
+    let i = length
+    loop {
+        if i <= 0 {
+            return ""
+        }
+        let c = s.charAt(i - 1)
+        if c != ' ' && c != '\t' && c != '\n' && c != '\r' {
+            break
+        }
+        i = i - 1
+    }
+    return s.substring(0, i)
+
+# Reverse string
+def reverse(s: string) -> string
+    let result = ""
+    for i in 0..len(s) {
+        result = s.charAt(i) + result
+    }
+    return result
+
+# ═══════════════════════════════════════════════════════════════════════════
+# String analysis
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Check if string is empty or whitespace only
+def isBlank(s: string) -> bool
+    return ltrim(s) == ""
+
+# Check if string is numeric only
+def isNumeric(s: string) -> bool
+    if len(s) == 0 {
+        return false
+    }
+    let parsed = parseFloat(s)
+    return parsed != nil
+
+# Check if string is alphabetic only
+def isAlpha(s: string) -> bool
+    for i in 0..len(s) {
+        let c = s.charAt(i)
+        if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+            return false
+        }
+    }
+    return len(s) > 0
+
+# Check if string is alphanumeric
+def isAlphanumeric(s: string) -> bool
+    for i in 0..len(s) {
+        let c = s.charAt(i)
+        if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
+            return false
+        }
+    }
+    return len(s) > 0
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Character utilities
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Check if character is a digit
+def isDigit(c: char) -> bool
+    return c >= '0' && c <= '9'
+
+# Check if character is a letter
+def isLetter(c: char) -> bool
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+
+# Check if character is whitespace
+def isWhitespace(c: char) -> bool
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r'
+
+# Check if character is uppercase
+def isUpper(c: char) -> bool
+    return c >= 'A' && c <= 'Z'
+
+# Check if character is lowercase
+def isLower(c: char) -> bool
+    return c >= 'a' && c <= 'z'

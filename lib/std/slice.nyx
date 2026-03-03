@@ -1,0 +1,198 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Standard Library - Slice Module
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# Provides the Slice<T> type for viewing sequences without ownership.
+# Slices provide a view into arrays or strings.
+#
+# A slice consists of:
+#   - data: pointer to underlying data
+#   - start: starting index
+#   - end: ending index (exclusive)
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Slice struct - a view into a sequence
+struct Slice<T>
+    data: [T]
+    start: int
+    end: int
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Slice constructors
+# ═══════════════════════════════════════════════════════════════════════════
+
+impl Slice<T>
+    # Create a slice from an array
+    def new(data: [T]) -> Slice<T>
+        let length = len(data)
+        return Slice {
+            data: data,
+            start: 0,
+            end: length
+        }
+
+    # Create a slice with explicit bounds
+    def newRange(data: [T], start: int, end: int) -> Slice<T>
+        # Clamp bounds
+        let length = len(data)
+        let actualStart = if start < 0 { 0 } else { start }
+        let actualEnd = if end > length { length } else { end }
+        return Slice {
+            data: data,
+            start: actualStart,
+            end: actualEnd
+        }
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Slice methods
+# ═══════════════════════════════════════════════════════════════════════════
+
+impl Slice<T>
+    # Get the length of the slice
+    def len(self: Slice<T>) -> int
+        return self.end - self.start
+
+    # Check if slice is empty
+    def isEmpty(self: Slice<T>) -> bool
+        return self.start >= self.end
+
+    # Get element at index
+    def get(self: Slice<T>, index: int) -> Option<T>
+        let length = self.end - self.start
+        if index < 0 || index >= length {
+            return None
+        }
+        return Some(self.data[self.start + index])
+
+    # Get first element
+    def first(self: Slice<T>) -> Option<T>
+        if self.start >= self.end {
+            return None
+        }
+        return Some(self.data[self.start])
+
+    # Get last element
+    def last(self: Slice<T>) -> Option<T>
+        if self.start >= self.end {
+            return None
+        }
+        return Some(self.data[self.end - 1])
+
+    # Get a sub-slice
+    def slice(self: Slice<T>, start: int, end: int) -> Slice<T>
+        let length = self.end - self.start
+        let actualStart = if start < 0 { 0 } else { start }
+        let actualEnd = if end > length { length } else { end }
+        return Slice {
+            data: self.data,
+            start: self.start + actualStart,
+            end: self.start + actualEnd
+        }
+
+    # Find index of element
+    def indexOf(self: Slice<T>, value: T) -> Option<int>
+        for i in self.start..self.end {
+            if self.data[i] == value {
+                return Some(i - self.start)
+            }
+        }
+        return None
+
+    # Check if slice contains element
+    def contains(self: Slice<T>, value: T) -> bool
+        for i in self.start..self.end {
+            if self.data[i] == value {
+                return true
+            }
+        }
+        return false
+
+    # Find element matching predicate
+    def find(self: Slice<T>, pred: fn(T) -> bool) -> Option<T>
+        for i in self.start..self.end {
+            let elem = self.data[i]
+            if pred(elem) {
+                return Some(elem)
+            }
+        }
+        return None
+
+    # Find index of element matching predicate
+    def findIndex(self: Slice<T>, pred: fn(T) -> bool) -> Option<int>
+        for i in self.start..self.end {
+            let elem = self.data[i]
+            if pred(elem) {
+                return Some(i - self.start)
+            }
+        }
+        return None
+
+    # Check if all elements match predicate
+    def all(self: Slice<T>, pred: fn(T) -> bool) -> bool
+        for i in self.start..self.end {
+            let elem = self.data[i]
+            if !pred(elem) {
+                return false
+            }
+        }
+        return true
+
+    # Check if any element matches predicate
+    def any(self: Slice<T>, pred: fn(T) -> bool) -> bool
+        for i in self.start..self.end {
+            let elem = self.data[i]
+            if pred(elem) {
+                return true
+            }
+        }
+        return false
+
+    # Map slice to new array
+    def map<U>(self: Slice<T>, f: fn(T) -> U) -> [U]
+        let result: [U] = []
+        for i in self.start..self.end {
+            push(result, f(self.data[i]))
+        }
+        return result
+
+    # Filter slice to new array
+    def filter(self: Slice<T>, pred: fn(T) -> bool) -> [T]
+        let result: [T] = []
+        for i in self.start..self.end {
+            let elem = self.data[i]
+            if pred(elem) {
+                push(result, elem)
+            }
+        }
+        return result
+
+    # Reduce slice to single value
+    def fold<B>(self: Slice<T>, init: B, f: fn(B, T) -> B) -> B
+        let acc = init
+        for i in self.start..self.end {
+            acc = f(acc, self.data[i])
+        }
+        return acc
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Module-level functions
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Create a slice from an array
+def slice<T>(data: [T]) -> Slice<T>
+    return Slice.new(data)
+
+# Create a slice from part of an array
+def sliceRange<T>(data: [T], start: int, end: int) -> Slice<T>
+    return Slice.newRange(data, start, end)
+
+# Get slice of string
+def stringSlice(s: string, start: int, end: int) -> string
+    let length = len(s)
+    let actualStart = if start < 0 { 0 } else { start }
+    let actualEnd = if end > length { length } else { end }
+    if actualStart >= actualEnd {
+        return ""
+    }
+    # Use substring method
+    return s.substring(actualStart, actualEnd)

@@ -4,9 +4,17 @@ project(NyxPrime VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Set paths for LLVM and MLIR
-set(LLVM_DIR "/usr/lib/llvm-19/lib/cmake/llvm")
-set(MLIR_DIR "/usr/lib/llvm-19/lib/cmake/mlir")
+# Set paths for LLVM and MLIR (can be overridden with environment variables)
+set(LLVM_DIR "${LLVM_DIR}" CACHE PATH "Path to LLVM cmake directory")
+set(MLIR_DIR "${MLIR_DIR}" CACHE PATH "Path to MLIR cmake directory")
+
+# Default to system paths if not specified
+if(NOT LLVM_DIR)
+    set(LLVM_DIR "/usr/lib/llvm-19/lib/cmake/llvm")
+endif()
+if(NOT MLIR_DIR)
+    set(MLIR_DIR "/usr/lib/llvm-19/lib/cmake/mlir")
+endif()
 
 # Find LLVM and MLIR
 find_package(MLIR REQUIRED CONFIG)

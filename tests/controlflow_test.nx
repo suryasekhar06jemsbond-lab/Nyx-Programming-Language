@@ -1,0 +1,140 @@
+# Test error handling and control flow
+
+def main()
+    # Test if-else
+    let x = 10
+    let result = if x > 5 { "greater" } else { "lesser" }
+    assert(result == "greater", "if expression failed")
+    
+    # Test match expression
+    let num = 3
+    let msg = match num {
+        1 => "one",
+        2 => "two",
+        3 => "three",
+        _ => "other"
+    }
+    assert(msg == "three", "match failed")
+    
+    # Test match with guards
+    let value = 15
+    let classified = match value {
+        n if n < 10 => "small",
+        n if n < 20 => "medium",
+        _ => "large"
+    }
+    assert(classified == "medium", "match guard failed")
+    
+    # Test while loop
+    let count = 0
+    let sum = 0
+    while count < 10 {
+        sum = sum + count
+        count = count + 1
+    }
+    assert(sum == 45, "while loop failed")
+    
+    # Test for loop
+    let total = 0
+    for i in [1, 2, 3, 4, 5] {
+        total = total + i
+    }
+    assert(total == 15, "for loop failed")
+    
+    # Test break and continue
+    let result = 0
+    for i in [1, 2, 3, 4, 5] {
+        if i == 3 {
+            continue
+        }
+        result = result + i
+    }
+    # Should be 1 + 2 + 4 + 5 = 12 (skip 3)
+    assert(result == 12, "continue failed")
+    
+    # Test break with value
+    let breakResult = loop label {
+        for i in [1, 2, 3, 4, 5] {
+            if i == 3 {
+                break label i * 10
+            }
+        }
+        0
+    }
+    assert(breakResult == 30, "break with value failed")
+    
+    # Test struct
+    let point = Point.new(3, 4)
+    assert(point.x == 3, "struct field access failed")
+    assert(point.y == 4, "struct field access failed 2")
+    
+    # Test struct method
+    let dist = point.distance()
+    assert(dist > 4.9 and dist < 5.1, "struct method failed")
+    
+    # Test tuple
+    let pair = (1, "hello")
+    assert(pair[0] == 1, "tuple index 0 failed")
+    assert(pair[1] == "hello", "tuple index 1 failed")
+    
+    # Test tuple destructuring (via match)
+    let tup = (10, 20)
+    let matched = match tup {
+        (a, b) => a + b
+    }
+    assert(matched == 30, "tuple pattern match failed")
+    
+    # Test map
+    let scores = {"alice": 95, "bob": 87}
+    assert(scores.get("alice") == 95, "map get failed")
+    assert(scores.has("bob") == true, "map has failed")
+    
+    # Test null coalescing
+    let nilVal: string = nil
+    let fallback = nilVal ?? "default"
+    assert(fallback == "default", "null coalescing failed")
+    
+    # Test try-catch
+    let caught = try {
+        throw "test error"
+    } catch e {
+        "caught"
+    }
+    assert(caught == "caught", "try-catch failed")
+    
+    # Test try-catch with pattern
+    let caught2 = try {
+        throw Result.Err("oops")
+    } catch err {
+        "error handled"
+    }
+    assert(caught2 == "error handled", "try-catch pattern failed")
+    
+    # Test pipe operator
+    let piped = 5 |> fn(x) => x * 2 |> fn(x) => x + 1
+    assert(piped == 11, "pipe operator failed")
+    
+    # Test type casting
+    let intVal: int = 42
+    let asFloat = intVal as float
+    assert(asFloat > 41.9 and asFloat < 42.1, "cast failed")
+    
+    let strVal = 123 as string
+    assert(strVal == "123", "int to string cast failed")
+    
+    println("All control flow and error handling tests passed!")
+    return 0
+
+struct Point
+    x: int
+    y: int
+    
+    def new(x: int, y: int) -> Point
+        return Point { x: x, y: y }
+    
+    def distance(self) -> float
+        return sqrt((self.x * self.x) + (self.y * self.y) as float)
+
+enum Result
+    Ok(value: string),
+    Err(message: string)

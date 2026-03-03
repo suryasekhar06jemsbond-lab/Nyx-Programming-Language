@@ -1,8 +1,77 @@
+# ═══════════════════════════════════════════════════════════════════════════
 # Nyx-Prime Sovereign Core Library
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# This is the main entry point for the standard library.
+# It provides a unified interface to all core functionality.
+#
+# Layer 0 (Core) includes:
+#   - Option<T>     : Optional values (Some/None)
+#   - Result<T, E>  : Error handling (Ok/Err)
+#   - Error         : Base error type
+#   - Slice<T>      : Sequence views
+#   - String        : String utilities
+#
+# These functions are built-in and provided by the runtime:
+# - print(val)      : prints value to stdout without newline
+# - println(val)    : prints value to stdout with newline
+# - assert(cond, msg): asserts condition is true, throws if false
+# - readLine()      : reads a line from stdin
+# - toString(val)   : converts value to string
+# - len(col)        : returns length of string/array/map/tuple
+# - typeof(val)     : returns type name as string
+# - push(arr, val)  : appends value to array
+# - pop(arr)        : removes and returns last element from array
+# - keys(map)       : returns array of map keys
+# - values(map)     : returns array of map values
+# - parseInt(str)   : parses string to integer
+# - parseFloat(str) : parses string to float
+# - abs(num)        : absolute value
+# - min(a, b)       : minimum of two values
+# - max(a, b)       : maximum of two values
+# - sqrt(num)       : square root
+# - floor(num)      : floor
+# - ceil(num)       : ceiling
+# - range(start, end): creates array [start, start+1, ..., end-1]
+# - panic(msg)      : throws a runtime error with message
+#
+# Import the modular stdlib (Layer 0 - Core):
+use std.core;
 
-def print(val)
-    # Native call mapping to intrinsic console output
-    # Omitted implementation for MVP
-    
-def assert(condition, message)
-    # Builtin hardware trap
+# Re-export commonly used types and functions for convenience
+# These are available directly from core without namespace qualification
+
+# Type aliases
+type Option<T> = std.option.Option<T>;
+type Result<T, E> = std.result.Result<T, E>;
+type Error = std.result.Error;
+type Slice<T> = std.slice.Slice<T>;
+type NyxResult<T> = Result<T, Error>;
+
+# Common utility functions
+# (These are defined in std.core but we make them available directly)
+# - unwrap(opt)     : unwrap Option, panic if None
+# - unwrapOr(opt, default) : unwrap with default
+# - unwrapResult(res): unwrap Result, panic if Err
+# - isSome(opt)     : check if Option is Some
+# - isNone(opt)     : check if Option is None
+# - isOk(res)       : check if Result is Ok
+# - isErr(res)      : check if Result is Err
+
+# Example usage:
+# println("Hello, World!")
+# assert(x > 0, "x must be positive")
+#
+# Using Option:
+# let maybeValue: Option<int> = Some(42)
+# match maybeValue {
+#     Some(v) => println(v),
+#     None => println("No value")
+# }
+#
+# Using Result:
+# let result: Result<int, Error> = Ok(42)
+# match result {
+#     Ok(v) => println(v),
+#     Err(e) => println(e.message)
+# }

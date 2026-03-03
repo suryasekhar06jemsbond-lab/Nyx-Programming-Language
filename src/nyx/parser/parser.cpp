@@ -1,6 +1,9 @@
 #include "parser.h"
 #include <stdexcept>
 #include <cassert>
+#include <algorithm>
+#include <optional>
+#include <unordered_set>
 
 namespace nyx {
 
@@ -78,10 +81,27 @@ bool Parser::isAtEnd() const {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 void Parser::synchronize() {
+    // Panic-mode error recovery: discard tokens until we find a synchronization point
     advance();
+    
     while (!isAtEnd()) {
-        if (previous().type == TokenType::Semicolon) return;
-
+        // Synchronization points:
+        // 1. After a semicolon (statement boundary)
+        if (previous().type == TokenType::Semicolon) {
+            return;
+        }
+        
+        // 2. After closing braces (block/statement boundary)
+        if (previous().type == TokenType::RightBrace) {
+            return;
+        }
+        
+        // 3. After closing parens (expression/statement boundary)  
+        if (previous().type == TokenType::RightParen) {
+            return;
+        }
+        
+        // 4. Statement-starting keywords
         switch (peek().type) {
             case TokenType::KwLet:
             case TokenType::KwFn:
@@ -104,6 +124,8 @@ void Parser::synchronize() {
             case TokenType::KwConst:
             case TokenType::KwType:
             case TokenType::KwThrow:
+            // Also sync on 'else' to recover from malformed if-else
+            case TokenType::KwElse:
                 return;
             default:
                 break;
@@ -118,6 +140,136 @@ void Parser::error(const std::string& msg) {
 
 void Parser::error(const std::string& msg, const SourceLocation& loc) {
     diag_.report(DiagnosticLevel::Error, msg, loc);
+}
+
+ExprPtr Parser::createErrorExpr(const std::string& message) {
+    return std::make_unique<ErrorExpr>(message, peek().location);
+}
+
+StmtPtr Parser::createErrorStmt(const std::string& message) {
+    return std::make_unique<ErrorStmt>(message, peek().location);
+}
+
+// Calculate Levenshtein distance for "Did you mean" suggestions
+static int levenshteinDistance(const std::string& s1, const std::string& s2) {
+    int m = static_cast<int>(s1.size());
+    int n = static_cast<int>(s2.size());
+    
+    std::vector<std::vector<int>> dp(m + 1, std::vector<int>(n + 1));
+    
+    for (int i = 0; i <= m; i++) dp[i][0] = i;
+    for (int j = 0; j <= n; j++) dp[0][j] = j;
+    
+    for (int i = 1; i <= m; i++) {
+        for (int j = 1; j <= n; j++) {
+            int cost = (s1[i-1] == s2[j-1]) ? 0 : 1;
+            dp[i][j] = std::min({
+                dp[i-1][j] + 1,       // deletion
+                dp[i][j-1] + 1,       // insertion
+                dp[i-1][j-1] + cost   // substitution
+            });
+        }
+    }
+    
+    return dp[m][n];
+}
+
+std::optional<std::string> Parser::suggestSimilarKeyword(const std::string& token) {
+    // List of all keywords for suggestion
+    static const std::vector<std::pair<std::string, std::vector<std::string>>> keywordGroups = {
+        {"let", {"let", "mut", "const"}},
+        {"fn", {"fn", "for", "if"}},
+        {"struct", {"struct", "trait", "strict"}},
+        {"enum", {"enum", "impl", "in"}},
+        {"trait", {"trait", "type", "struct"}},
+        {"impl", {"impl", "enum", "type"}},
+        {"type", {"type", "trait", "struct"}},
+        {"return", {"return", "throw", "break"}},
+        {"if", {"if", "in", "is"}},
+        {"else", {"else", "enum", "impl"}},
+        {"while", {"while", "where", "when"}},
+        {"for", {"for", "fn", "from"}},
+        {"match", {"match", "catch", "patch"}},
+        {"throw", {"throw", "through", "true"}},
+        {"true", {"true", "try", "throw"}},
+        {"false", {"false", "fill", "fall"}},
+        {"mut", {"mut", "let", "met"}},
+        {"pub", {"pub", "use", "put"}},
+        {"mod", {"mod", "use", "mut"}},
+        {"use", {"use", "mod", "pub"}},
+        {"const", {"const", "continue"}},
+        {"continue", {"continue", "const"}},
+        {"break", {"break", "return"}},
+        {"loop", {"loop", "for", "look"}},
+        {"self", {"self", "Self"}},
+        {"Self", {"Self", "self"}}
+    };
+    
+    for (const auto& group : keywordGroups) {
+        for (const auto& keyword : group.second) {
+            int dist = levenshteinDistance(token, keyword);
+            // Suggest if distance is small enough (1-2 edits) and token is similar length
+            if (dist <= 2 && std::abs(static_cast<int>(token.size()) - static_cast<int>(keyword.size())) <= 2) {
+                return keyword;
+            }
+        }
+    }
+    
+    return std::nullopt;
+}
+
+std::optional<std::string> Parser::suggestSimilarIdentifier(const std::string& token) {
+    // Common identifiers and common typos
+    static const std::vector<std::pair<std::string, std::vector<std::string>>> identifierGroups = {
+        {"println", {"print", "printf", "println"}},
+        {"print", {"println", "print", "write"}},
+        {"len", {"len", "length", "size"}},
+        {"length", {"length", "len", "size"}},
+        {"size", {"size", "len", "length"}},
+        {"push", {"push", "pop", "put"}},
+        {"pop", {"pop", "push", "pot"}},
+        {"get", {"get", "set", "got"}},
+        {"set", {"set", "get", "let"}},
+        {"new", {"new", "now", "nil"}},
+        {"nil", {"nil", "new", "null"}},
+        {"result", {"result", "return"}},
+        {"error", {"error", "err"}},
+        {"value", {"value", "val"}},
+        {"val", {"val", "value", "var"}},
+        {"var", {"var", "val", "let"}}
+    };
+    
+    for (const auto& group : identifierGroups) {
+        for (const auto& ident : group.second) {
+            int dist = levenshteinDistance(token, ident);
+            if (dist <= 2 && std::abs(static_cast<int>(token.size()) - static_cast<int>(ident.size())) <= 2) {
+                return ident;
+            }
+        }
+    }
+    
+    return std::nullopt;
+}
+
+void Parser::reportExpectedTokenError(TokenType expected, const std::string& context) {
+    std::string expectedStr = tokenTypeToString(expected);
+    std::string msg = "Expected '" + expectedStr + "' " + context;
+    
+    // Check if current token might be a typo
+    const Token& curr = peek();
+    if (curr.isKeyword()) {
+        auto suggestion = suggestSimilarKeyword(curr.lexeme);
+        if (suggestion) {
+            msg += ". Did you mean '" + *suggestion + "'?";
+        }
+    } else if (curr.is(TokenType::Identifier)) {
+        auto suggestion = suggestSimilarIdentifier(curr.lexeme);
+        if (suggestion) {
+            msg += ". Did you mean '" + *suggestion + "'?";
+        }
+    }
+    
+    error(msg, curr.location);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -690,13 +842,21 @@ StmtPtr Parser::parseExpressionStmt() {
 
     if (!expr) {
         error("Expected expression");
-        return nullptr;
+        // Try to recover by creating an error statement
+        return createErrorStmt("Expected expression");
     }
 
     // Semicolons are required for expression statements, but block-like
     // expressions (if, match, block, loop constructs) don't need them
     // when used as statements.
-    match(TokenType::Semicolon);
+    if (!match(TokenType::Semicolon)) {
+        // If no semicolon but we're at a statement boundary, that's okay
+        // Otherwise report missing semicolon
+        if (!peek().isOneOf(TokenType::RightBrace, TokenType::KwElse, TokenType::Eof)) {
+            // Try to recover by inserting semicolon
+            error("Expected ';' after expression. Inserting semicolon automatically.");
+        }
+    }
 
     return std::make_unique<ExpressionStmt>(std::move(expr), loc);
 }
@@ -983,7 +1143,16 @@ ExprPtr Parser::parsePrimary() {
     }
 
     error("Expected expression, got '" + peek().lexeme + "'", peek().location);
-    return nullptr;
+    // Create an error expression and try to recover
+    auto errExpr = createErrorExpr("Expected expression, got '" + peek().lexeme + "'");
+    // Try to skip the problematic token
+    advance();
+    // Try to parse the rest
+    ExprPtr recovery = parseExpression();
+    if (recovery) {
+        return recovery;
+    }
+    return errExpr;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1469,6 +1638,8 @@ PatternPtr Parser::parsePrimaryPattern() {
     }
 
     error("Expected pattern, got '" + peek().lexeme + "'", peek().location);
+    // Try to recover by creating an error expression and skipping
+    advance();
     return nullptr;
 }
 
@@ -1554,6 +1725,10 @@ TypeAnnotationPtr Parser::parsePrimaryType() {
     }
 
     error("Expected type annotation, got '" + peek().lexeme + "'", peek().location);
+    // Create an error type and try to recover
+    auto errExpr = createErrorExpr("Expected type annotation, got '" + peek().lexeme + "'");
+    // Try to skip the problematic token
+    advance();
     return nullptr;
 }
 

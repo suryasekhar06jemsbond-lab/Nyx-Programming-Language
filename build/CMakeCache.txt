@@ -282,11 +282,17 @@ LIBXML2_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libxml2.so
 //Path to a program.
 LIBXML2_XMLLINT_EXECUTABLE:FILEPATH=/home/surya/miniconda3/bin/xmllint
 
+//Path to LLVM cmake directory
+LLVM_DIR:PATH=
+
 //Path to a file.
 LibEdit_INCLUDE_DIRS:PATH=LibEdit_INCLUDE_DIRS-NOTFOUND
 
 //Path to a library.
 LibEdit_LIBRARIES:FILEPATH=LibEdit_LIBRARIES-NOTFOUND
+
+//Path to MLIR cmake directory
+MLIR_DIR:PATH=
 
 //Value Computed by CMake
 NyxPrime_BINARY_DIR:STATIC=/home/surya/Nyx Programming Language/build

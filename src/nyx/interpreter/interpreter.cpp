@@ -249,6 +249,23 @@ void Interpreter::registerBuiltins() {
             }
             return Value::makeArray(std::move(elems));
         }), false);
+
+    // assert(condition, message) — assert with custom message
+    environment->define("assert", Value::makeBuiltin("assert", 2,
+        [](Interpreter&, std::vector<ValuePtr> args) -> ValuePtr {
+            if (!args[0]->isBool() || args[0]->boolVal != true) {
+                std::string msg = args.size() > 1 ? args[1]->toString() : "Assertion failed";
+                throw std::runtime_error("[Assertion Failed] " + msg);
+            }
+            return Value::makeVoid();
+        }), false);
+
+    // panic(message) — throw a runtime error
+    environment->define("panic", Value::makeBuiltin("panic", 1,
+        [](Interpreter&, std::vector<ValuePtr> args) -> ValuePtr {
+            std::string msg = args[0]->toString();
+            throw std::runtime_error("[Panic] " + msg);
+        }), false);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

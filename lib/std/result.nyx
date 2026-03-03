@@ -1,0 +1,161 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Standard Library - Result Module
+# ═══════════════════════════════════════════════════════════════════════════
+# 
+# Provides the Result<T, E> type for error handling.
+# This is Rust-like error handling.
+#
+# Variants:
+#   - Ok(value)    : Success with a value
+#   - Err(error)   : Error with error information
+#
+# The Error type provides a base for user-defined errors.
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Base error type
+struct Error
+    message: string
+
+# Result enum
+enum Result<T, E>
+    Ok(value: T),
+    Err(error: E)
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Result methods
+# ═══════════════════════════════════════════════════════════════════════════
+
+impl Result<T, E>
+    # Check if result is Ok
+    def isOk(self: Result<T, E>) -> bool
+        return match self {
+            Ok(_) => true,
+            Err(_) => false
+        }
+
+    # Check if result is Err
+    def isErr(self: Result<T, E>) -> bool
+        return match self {
+            Ok(_) => false,
+            Err(_) => true
+        }
+
+    # Unwrap the Ok value, panicking if Err
+    def unwrap(self: Result<T, E>) -> T
+        return match self {
+            Ok(v) => v,
+            Err(e) => panic("unwrap called on Err: " + errorToString(e))
+        }
+
+    # Unwrap with a default value
+    def unwrapOr(self: Result<T, E>, default: T) -> T
+        return match self {
+            Ok(v) => v,
+            Err(_) => default
+        }
+
+    # Unwrap with a computed default
+    def unwrapOrElse(self: Result<T, E>, f: fn(E) -> T) -> T
+        return match self {
+            Ok(v) => v,
+            Err(e) => f(e)
+        }
+
+    # Unwrap the Err value, panicking if Ok
+    def unwrapErr(self: Result<T, E>) -> E
+        return match self {
+            Ok(_) => panic("unwrapErr called on Ok"),
+            Err(e) => e
+        }
+
+    # Map the Ok value
+    def map<U>(self: Result<T, E>, f: fn(T) -> U) -> Result<U, E>
+        return match self {
+            Ok(v) => Ok(f(v)),
+            Err(e) => Err(e)
+        }
+
+    # Map the Err value
+    def mapErr<F>(self: Result<T, E>, f: fn(E) -> F) -> Result<T, F>
+        return match self {
+            Ok(v) => Ok(v),
+            Err(e) => Err(f(e))
+        }
+
+    # Flatten nested results
+    def flatten<U>(self: Result<Result<U, E>, E>) -> Result<U, E>
+        return match self {
+            Ok(inner) => inner,
+            Err(e) => Err(e)
+        }
+
+    # Convert to Option (success side)
+    def ok(self: Result<T, E>) -> Option<T>
+        return match self {
+            Ok(v) => Some(v),
+            Err(_) => None
+        }
+
+    # Convert to Option (error side)
+    def err(self: Result<T, E>) -> Option<E>
+        return match self {
+            Ok(_) => None,
+            Err(e) => Some(e)
+        }
+
+    # And then - continue if Ok, return Err if Err
+    def andThen<U>(self: Result<T, E>, f: fn(T) -> Result<U, E>) -> Result<U, E>
+        return match self {
+            Ok(v) => f(v),
+            Err(e) => Err(e)
+        }
+
+    # Or else - continue if Err, return Ok if Ok
+    def orElse<F>(self: Result<T, E>, f: fn(E) -> Result<T, F>) -> Result<T, F>
+        return match self {
+            Ok(v) => Ok(v),
+            Err(e) => f(e)
+        }
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Error methods
+# ═══════════════════════════════════════════════════════════════════════════
+
+impl Error
+    # Create a new error
+    def new(message: string) -> Error
+        return Error { message: message }
+
+    # Get error message
+    def message(self: Error) -> string
+        return self.message
+
+# Convert error to string
+def errorToString<E>(err: E) -> string
+    return match err {
+        Error e => e.message,
+        _ => toString(err)
+    }
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Module-level functions
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Create an Ok result
+def ok<T, E>(value: T) -> Result<T, E>
+    return Ok(value)
+
+# Create an Err result
+def err<T, E>(error: E) -> Result<T, E>
+    return Err(error)
+
+# Create an error
+def error(message: string) -> Error
+    return Error { message: message }
+
+# Try - convert Option to Result with error
+def try<T, E>(opt: Option<T>, err: E) -> Result<T, E>
+    return match opt {
+        Some(v) => Ok(v),
+        None => Err(err)
+    }
